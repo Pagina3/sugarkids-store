@@ -197,11 +197,11 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         {/* Galería ampliable */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-[4/3] rounded-4xl overflow-hidden bg-white border border-sugar-pink/35 shadow-sugar">
+          <div className="relative aspect-[3/4] sm:aspect-[4/4] rounded-4xl overflow-hidden bg-white border border-sugar-pink/35 shadow-sugar flex items-center justify-center p-2">
             <img
               src={currentImg}
               alt={product.name}
-              className="w-full h-full object-cover cursor-zoom-in"
+              className="w-full h-full object-contain rounded-3xl cursor-zoom-in"
               onClick={() => setZoomOpen(true)}
             />
             <button

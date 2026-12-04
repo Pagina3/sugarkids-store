@@ -106,12 +106,12 @@ export function HomeSections() {
                   ACCENT_BG[cat.accentColor] || ACCENT_BG.pink
                 } border shadow-sugar-card hover:shadow-sugar transition-all h-full`}
               >
-                <div className="aspect-square rounded-2xl overflow-hidden bg-white mb-3.5 border border-white">
+                <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-white mb-3.5 border border-white">
                   <img
                     src={cat.imageUrl}
                     alt={cat.name}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2">

@@ -34,10 +34,10 @@ import {
 const STORAGE_KEYS = {
   cart: "sugarkids_cart_v1",
   favorites: "sugarkids_favorites_v1",
-  products: "sugarkids_admin_products_v1",
-  categories: "sugarkids_admin_categories_v1",
+  products: "sugarkids_admin_products_v2",
+  categories: "sugarkids_admin_categories_v2",
   fabrics: "sugarkids_admin_fabrics_v1",
-  banners: "sugarkids_admin_banners_v1",
+  banners: "sugarkids_admin_banners_v2",
   reviews: "sugarkids_admin_reviews_v1",
   orders: "sugarkids_admin_orders_v1",
   settings: "sugarkids_admin_settings_v1",

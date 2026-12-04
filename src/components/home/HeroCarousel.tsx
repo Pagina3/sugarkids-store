@@ -83,11 +83,11 @@ export function HeroCarousel() {
             </div>
 
             {/* Fotografía principal del banner */}
-            <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-[400px] overflow-hidden bg-sugar-pink-light/40 flex items-center justify-center">
+            <div className="lg:col-span-7 relative h-60 sm:h-80 lg:h-[390px] overflow-hidden bg-gradient-to-br from-sugar-pink-light/60 via-white to-sugar-turquoise-light/50 flex items-center justify-center p-2 sm:p-3">
               <img
                 src={banner.imageUrl}
                 alt={banner.title}
-                className="w-full h-full object-contain sm:object-cover object-center"
+                className="w-full h-full object-contain rounded-3xl"
               />
             </div>
           </motion.div>

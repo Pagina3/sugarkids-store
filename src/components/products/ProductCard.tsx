@@ -52,13 +52,13 @@ export function ProductCard({ product }: ProductCardProps) {
       transition={{ duration: 0.2 }}
       className="group bg-white rounded-3xl overflow-hidden shadow-sugar-card hover:shadow-sugar border border-sugar-pink/25 flex flex-col"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-sugar-cream">
+      <div className="relative aspect-[3/4] overflow-hidden bg-sugar-cream">
         <Link href={`/productos/${product.slug}`} className="block w-full h-full">
           <img
             src={product.images[0] || "/images/categories/teepees.jpg"}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
           />
         </Link>
 
