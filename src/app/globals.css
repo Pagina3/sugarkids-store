@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-fredoka: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-nunito: "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FFF9F4;
+    color: #3D2C3E;
+    font-family: var(--font-nunito), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-fredoka), var(--font-nunito), system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-sugar-gradient {
+    background: linear-gradient(135deg, #FCE8F2 0%, #FFF9F4 50%, #E3F6F6 100%);
+  }
+
+  .bg-sugar-banner {
+    background: linear-gradient(120deg, #FCE8F2 0%, #F2EAF7 45%, #E3F6F6 100%);
+  }
+
+  .text-gradient-sugar {
+    background: linear-gradient(90deg, #E94B91 0%, #C5A0D8 55%, #59C5C6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
