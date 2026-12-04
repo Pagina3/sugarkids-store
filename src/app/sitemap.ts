@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { INITIAL_CATEGORIES, INITIAL_PRODUCTS } from "@/data/demo-data";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 

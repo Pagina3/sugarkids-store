@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import { Lock, ShieldCheck } from "lucide-react";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 
+const STATIC_SESSION_KEY = "sugarkids_static_admin_session";
+
 export default function AdminPage() {
   const [checking, setChecking] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
@@ -17,12 +19,30 @@ export default function AdminPage() {
 
   useEffect(() => {
     fetch("/api/admin/auth")
-      .then((r) => r.json())
+      .then(async (r) => {
+        if (!r.ok) throw new Error("static");
+        const contentType = r.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) throw new Error("static");
+        return r.json();
+      })
       .then((data) => {
         if (data.authenticated) {
           setAuthenticated(true);
           setAdminEmail(data.email || "admin@sugarkids.cl");
           setMode(data.mode || "demo");
+        }
+      })
+      .catch(() => {
+        // Modo demo estático (ej: GitHub Pages)
+        try {
+          const saved = window.sessionStorage.getItem(STATIC_SESSION_KEY);
+          if (saved) {
+            setAuthenticated(true);
+            setAdminEmail(saved);
+            setMode("demo");
+          }
+        } catch {
+          // Ignore storage error
         }
       })
       .finally(() => setChecking(false));
@@ -38,6 +58,10 @@ export default function AdminPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("static");
+      }
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "No fue posible iniciar sesión");
@@ -46,14 +70,40 @@ export default function AdminPage() {
         setAdminEmail(data.email);
       }
     } catch {
-      setError("Error de conexión al iniciar sesión");
+      // Fallback para demostración estática en GitHub Pages
+      if (
+        email.trim().toLowerCase() === "admin@sugarkids.cl" &&
+        password === "sugarkids-admin-2026"
+      ) {
+        setAuthenticated(true);
+        setAdminEmail("admin@sugarkids.cl");
+        try {
+          window.sessionStorage.setItem(
+            STATIC_SESSION_KEY,
+            "admin@sugarkids.cl"
+          );
+        } catch {
+          // Ignore storage error
+        }
+      } else {
+        setError("Credenciales incorrectas. Verifica tu correo y contraseña.");
+      }
     } finally {
       setLoading(false);
     }
   };
 
   const handleLogout = async () => {
-    await fetch("/api/admin/auth", { method: "DELETE" });
+    try {
+      await fetch("/api/admin/auth", { method: "DELETE" });
+    } catch {
+      // Ignore in static mode
+    }
+    try {
+      window.sessionStorage.removeItem(STATIC_SESSION_KEY);
+    } catch {
+      // Ignore
+    }
     setAuthenticated(false);
     setEmail("");
     setPassword("");

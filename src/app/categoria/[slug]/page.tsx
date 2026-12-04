@@ -1,26 +1,16 @@
-"use client";
-
 import React from "react";
-import { useParams } from "next/navigation";
-import { useStore } from "@/context/StoreContext";
-import { CatalogView } from "@/components/products/CatalogView";
+import { INITIAL_CATEGORIES } from "@/data/demo-data";
+import { CategoryPageClient } from "@/components/products/CategoryPageClient";
 
-export default function CategoryPage() {
-  const params = useParams<{ slug: string }>();
-  const slug = params?.slug || "";
-  const { categories } = useStore();
+export function generateStaticParams() {
+  return INITIAL_CATEGORIES.map((c) => ({ slug: c.slug }));
+}
 
-  const category = categories.find((c) => c.slug === slug);
-
-  return (
-    <CatalogView
-      initialCategorySlug={slug}
-      title={category ? category.name : "Categoría SugarKids"}
-      subtitle={
-        category
-          ? category.description
-          : "Descubre nuestros productos confeccionados a mano."
-      }
-    />
-  );
+export default async function CategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  return <CategoryPageClient slug={slug} />;
 }

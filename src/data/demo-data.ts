@@ -1,3 +1,4 @@
+import { assetPath } from "@/lib/assets";
 import {
   Banner,
   Category,
@@ -16,7 +17,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     subtitle: "Refugios mágicos de juego",
     description:
       "Carpas teepee confeccionadas a mano con telas suaves y detalles personalizables para crear un rincón único de lectura y juego.",
-    imageUrl: "/images/categories/teepees.jpg",
+    imageUrl: assetPath("/images/categories/teepees.jpg"),
     accentColor: "turquoise",
     displayOrder: 1,
     isActive: true,
@@ -28,7 +29,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     subtitle: "Columpios infantiles de tela",
     description:
       "Columpios infantiles artesanales con opción de bordado personalizado, pensados para acompañar momentos de juego bajo supervisión adulta.",
-    imageUrl: "/images/categories/babyswing.jpg",
+    imageUrl: assetPath("/images/categories/babyswing.jpg"),
     accentColor: "pink",
     displayOrder: 2,
     isActive: true,
@@ -40,7 +41,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     subtitle: "Columpios sensoriales",
     description:
       "Columpios tipo capullo confeccionados con telas elásticas suaves para brindar contención y juego sensorial supervisado.",
-    imageUrl: "/images/categories/sensorial.jpg",
+    imageUrl: assetPath("/images/categories/sensorial.jpg"),
     accentColor: "lilac",
     displayOrder: 3,
     isActive: true,
@@ -52,7 +53,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     subtitle: "Nidos y detalles para bebés",
     description:
       "Nidos contenedores, almohaditas y mantas confeccionadas a mano con telas delicadas. Uso exclusivamente bajo supervisión de un adulto.",
-    imageUrl: "/images/categories/babynest.jpg",
+    imageUrl: assetPath("/images/categories/babynest.jpg"),
     accentColor: "fuchsia",
     displayOrder: 4,
     isActive: true,
@@ -144,7 +145,7 @@ export const INITIAL_BANNERS: Banner[] = [
     badgeText: "Campaña Navideña SugarKids",
     ctaLabel: "Ver productos",
     ctaHref: "/productos",
-    imageUrl: "/images/banners/navidad-2026.jpg",
+    imageUrl: assetPath("/images/banners/navidad-2026.jpg"),
     theme: "navidad",
     displayOrder: 1,
     isActive: true,
@@ -157,7 +158,7 @@ export const INITIAL_BANNERS: Banner[] = [
     badgeText: "Personaliza a tu gusto",
     ctaLabel: "Personalizar ahora",
     ctaHref: "/personalizados",
-    imageUrl: "/images/categories/teepees.jpg",
+    imageUrl: assetPath("/images/categories/teepees.jpg"),
     theme: "general",
     displayOrder: 2,
     isActive: true,
@@ -179,7 +180,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceClp: 69990,
     salePriceClp: 59990,
     hidePrice: false,
-    images: ["/images/categories/teepees.jpg", "/images/banners/navidad-2026.jpg"],
+    images: [assetPath("/images/categories/teepees.jpg"), assetPath("/images/banners/navidad-2026.jpg")],
     features: [
       "Confección artesanal chilena",
       "Ventana lateral y lazos de sujeción",
@@ -227,7 +228,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceClp: 45990,
     salePriceClp: null,
     hidePrice: false,
-    images: ["/images/categories/babyswing.jpg"],
+    images: [assetPath("/images/categories/babyswing.jpg")],
     features: [
       "Asiento acolchado y suave al tacto",
       "Bordado personalizado con el nombre",
@@ -274,7 +275,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceClp: 54990,
     salePriceClp: 48990,
     hidePrice: false,
-    images: ["/images/categories/sensorial.jpg"],
+    images: [assetPath("/images/categories/sensorial.jpg")],
     features: [
       "Tela envolvente de tacto suave",
       "Colores personalizables",
@@ -318,7 +319,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceClp: null,
     salePriceClp: null,
     hidePrice: true,
-    images: ["/images/categories/babynest.jpg"],
+    images: [assetPath("/images/categories/babynest.jpg")],
     features: [
       "Bordes acolchados y lazo ajustable",
       "Telas suaves seleccionables",

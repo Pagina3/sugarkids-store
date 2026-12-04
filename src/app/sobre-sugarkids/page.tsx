@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Heart, Instagram, Sparkles } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { assetPath } from "@/lib/assets";
 
 export default function SobreSugarKidsPage() {
   const { settings } = useStore();
@@ -26,7 +27,7 @@ export default function SobreSugarKidsPage() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white rounded-4xl p-6 sm:p-10 border border-sugar-pink/30 shadow-sugar-card">
         <div className="md:col-span-5">
           <img
-            src="/images/banners/navidad-2026.jpg"
+            src={assetPath("/images/banners/navidad-2026.jpg")}
             alt="Productos artesanales SugarKids"
             className="w-full rounded-3xl object-cover shadow-sm border border-sugar-pink/30"
           />
